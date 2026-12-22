@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#EEF1F4">
+<title>散步帳 B・門牌牆</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@600;700&amp;family=Barlow+Condensed:wght@500;600&amp;family=Noto+Sans+TC:wght@400;500;700;900&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0F1822}
+::selection{background:#D3DDEA;color:#16202B}
+a{color:#26427F;text-underline-offset:3px}
+.btn{transition:transform 160ms cubic-bezier(0.23,1,0.32,1),background-color 180ms ease,color 180ms ease,box-shadow 180ms ease}.btn:active{transform:scale(0.97)}
+.b-red:hover{background:#952F25 !important}.b-blue:hover{background:#1D3566 !important}.b-line:hover{background:#E4EAF2 !important}.b-ghost:hover{background:rgba(255,255,255,0.18) !important}
+.tab{transition:color 160ms ease}.tab:hover{color:#16202B !important}
+.row{transition:background-color 160ms ease}.row:hover{background:#F3F6F9 !important}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid #26427F;outline-offset:2px}
+.nv a:focus-visible,.nv button:focus-visible{outline-color:#FFFFFF}
+.scroll{scrollbar-width:none}.scroll::-webkit-scrollbar{display:none}
+input,button{font:inherit}input{caret-color:#26427F}
+.num{font-family:'Barlow','Noto Sans TC',sans-serif;font-variant-numeric:tabular-nums}
+.vt{writing-mode:vertical-rl;text-orientation:mixed}
+@media (prefers-reduced-motion:reduce){.btn,.tab,.row{transition:none}.btn:active{transform:none}}
+</style>
+<style>
+.seg{transition:background-color 180ms ease,color 180ms ease}
+.opt:hover{border-color:#26427F !important}
+.cell{transition:transform 200ms cubic-bezier(0.23,1,0.32,1)}.cell:hover{transform:translateY(-2px)}
+@media (prefers-reduced-motion:reduce){.cell{transition:none}.cell:hover{transform:none}}
+</style>
+<style>
+a,button{-webkit-tap-highlight-color:transparent}
+@supports (-webkit-touch-callout:none){input,select,textarea{font-size:16px!important}}
+html,body{margin:0;background:#EEF1F4}
+@media (min-width:540px){html,body{background:#DDE0E3}.app-shell{box-shadow:0 0 0 1px rgba(0,0,0,.07),0 30px 80px rgba(0,0,0,.14)}}
+</style>
+</head>
+<body>
+<div id="dc-root"></div>
+<template id="dc-tpl">
+<div class="app-shell" style="width: 100%; max-width: 480px; margin: 0 auto; height: 100vh; height: 100dvh; position: relative; display: flex; flex-direction: column; overflow: hidden; background: #EEF1F4; color: #16202B; font-family: 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', system-ui, sans-serif; font-size: 16px; line-height: 1.6">
+
+<header class="nv" style="flex: none; padding: 8px 20px 16px; background: #142231; color: #FFFFFF; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; align-items: flex-end; justify-content: space-between">
+<h1 style="margin: 0; font-weight: 900; font-size: 27px; line-height: 1.3; letter-spacing: 0.04em">門牌牆</h1>
+<p style="margin: 0 0 3px; font-size: 14px; color: #C9D3DE">已集 <strong class="num" style="color: #FFFFFF; font-size: 19px">3</strong> / 6</p>
+</div>
+<div role="tablist" aria-label="門牌牆分頁" style="display: grid; grid-template-columns: 1fr 1fr; padding: 4px; border-radius: 14px; background: #22354A">
+<button class="seg" type="button" role="tab" aria-selected="{{isBook}}" onClick="{{showBook}}" style="height: 44px; border: none; border-radius: 10px; background: {{bookBg}}; color: {{bookFg}}; font-weight: 700; font-size: 15px; cursor: pointer">六塊門牌</button>
+<button class="seg" type="button" role="tab" aria-selected="{{isRedeem}}" onClick="{{showRedeem}}" style="height: 44px; border: none; border-radius: 10px; background: {{redeemBg}}; color: {{redeemFg}}; font-weight: 700; font-size: 15px; cursor: pointer">兌換紀念品</button>
+</div>
+</header>
+<main class="scroll" style="flex: 1; min-height: 0; overflow-y: auto">
+
+<sc-if value="{{isBook}}" hint-placeholder-val="{{ true }}">
+<section aria-label="六塊門牌" style="padding: 16px 16px 22px; display: flex; flex-direction: column; gap: 12px">
+<div style="padding: 22px 14px 16px; border-radius: 18px; background: #EDE9E1; box-shadow: inset 0 0 0 1px #DDD7CB; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 12px">
+<a class="cell" href="story.html" style="display: flex; flex-direction: column; align-items: center; gap: 8px; text-decoration: none; color: #16202B"><span style="filter: drop-shadow(0 8px 8px rgba(15, 24, 34, 0.22))"><svg width="128" height="88.9" viewBox="0 0 72 50" role="img" aria-label="第 1 站村口的門牌章" style="display: block; flex: none; overflow: visible; transform: rotate(-3deg)"><rect x="0.5" y="0.5" width="71" height="49" rx="3.4" fill="#26427F"></rect><rect x="2.7" y="2.7" width="66.6" height="44.6" rx="1.6" fill="none" stroke="#F1F4F9" stroke-width="1.3"></rect><path d="M55.6 2.7V47.3M2.7 15.4H55.6" stroke="#F1F4F9" stroke-width="1.3" fill="none"></path><text x="29.2" y="12.1" text-anchor="middle" fill="#FFFFFF" style="font-family: 'Noto Sans TC', sans-serif; font-weight: 700; font-size: 8.2px; letter-spacing: 1.1px">憲光二村</text><g fill="#FFFFFF" style="font-family: 'Noto Sans TC', sans-serif; font-weight: 700; font-size: 8.2px" text-anchor="middle"><text x="62.6" y="18.8">龜</text><text x="62.6" y="29.2">山</text><text x="62.6" y="39.6">鄉</text></g><text x="29.2" y="41.6" text-anchor="middle" fill="#FFFFFF" style="font-family: 'Barlow', 'Noto Sans TC', sans-serif; font-weight: 700; font-size: 25px">1</text></svg></span><span style="display: flex; flex-direction: column; align-items: center; line-height: 1.4"><strong style="font-size: 16px">村口</strong><span class="num" style="font-size: 13px; color: #4A5562">12.22 10:12</span></span></a>
+<a class="cell" href="story.html" style="display: flex; flex-direction: column; align-items: center; gap: 8px; margin-top: 14px; text-decoration: none; color: #16202B"><span style="filter: drop-shadow(0 8px 8px rgba(15, 24, 34, 0.22))"><svg width="128" height="88.9" viewBox="0 0 72 50" role="img" aria-label="第 2 站方伯雜貨店的門牌章" style="display: block; flex: none; overflow: visible; transform: rotate(2.5deg)"><rect x="0.5" y="0.5" width="71" height="49" rx="3.4" fill="#26427F"></rect><rect x="2.7" y="2.7" width="66.6" height="44.6" rx="1.6" fill="none" stroke="#F1F4F9" stroke-width="1.3"></rect><path d="M55.6 2.7V47.3M2.7 15.4H55.6" stroke="#F1F4F9" stroke-width="1.3" fill="none"></path><text x="29.2" y="12.1" text-anchor="middle" fill="#FFFFFF" style="font-family: 'Noto Sans TC', sans-serif; font-weight: 700; font-size: 8.2px; letter-spacing: 1.1px">憲光二村</text><g fill="#FFFFFF" style="font-family: 'Noto Sans TC', sans-serif; font-weight: 700; font-size: 8.2px" text-anchor="middle"><text x="62.6" y="18.8">龜</text><text x="62.6" y="29.2">山</text><text x="62.6" y="39.6">鄉</text></g><text x="29.2" y="41.6" text-anchor="middle" fill="#FFFFFF" style="font-family: 'Barlow', 'Noto Sans TC', sans-serif; font-weight: 700; font-size: 25px">2</text></svg></span><span style="display: flex; flex-direction: column; align-items: center; line-height: 1.4"><strong style="font-size: 16px">44 號 方伯雜貨店</strong><span class="num" style="font-size: 13px; color: #4A5562">12.22 10:31</span></span></a>
+<a class="cell" href="story.html" style="display: flex; flex-direction: column; align-items: center; gap: 8px; text-decoration: none; color: #16202B"><span style="filter: drop-shadow(0 8px 8px rgba(15, 24, 34, 0.22))"><svg width="128" height="88.9" viewBox="0 0 72 50" role="img" aria-label="第 3 站榕樹廣場的門牌章" style="display: block; flex: none; overflow: visible; transform: rotate(1.5deg)"><rect x="0.5" y="0.5" width="71" height="49" rx="3.4" fill="#26427F"></rect><rect x="2.7" y="2.7" width="66.6" height="44.6" rx="1.6" fill="none" stroke="#F1F4F9" stroke-width="1.3"></rect><path d="M55.6 2.7V47.3M2.7 15.4H55.6" stroke="#F1F4F9" stroke-width="1.3" fill="none"></path><text x="29.2" y="12.1" text-anchor="middle" fill="#FFFFFF" style="font-family: 'Noto Sans TC', sans-serif; font-weight: 700; font-size: 8.2px; letter-spacing: 1.1px">憲光二村</text><g fill="#FFFFFF" style="font-family: 'Noto Sans TC', sans-serif; font-weight: 700; font-size: 8.2px" text-anchor="middle"><text x="62.6" y="18.8">龜</text><text x="62.6" y="29.2">山</text><text x="62.6" y="39.6">鄉</text></g><text x="29.2" y="41.6" text-anchor="middle" fill="#FFFFFF" style="font-family: 'Barlow', 'Noto Sans TC', sans-serif; font-weight: 700; font-size: 25px">3</text></svg></span><span style="display: flex; flex-direction: column; align-items: center; line-height: 1.4"><strong style="font-size: 16px">榕樹廣場</strong><span class="num" style="font-size: 13px; color: #4A5562">12.22 10:47</span></span></a>
+<div style="display: flex; flex-direction: column; align-items: center; gap: 8px; margin-top: 14px; color: #4A5562"><svg width="128" height="88.9" viewBox="0 0 72 50" aria-hidden="true" style="display: block; flex: none"><rect x="1" y="1" width="70" height="48" rx="3.5" fill="none" stroke="#8A97A6" stroke-width="1.5" stroke-dasharray="4 3.5"></rect><text x="36" y="34.5" text-anchor="middle" fill="#8A97A6" style="font-family: 'Barlow', 'Noto Sans TC', sans-serif; font-weight: 700; font-size: 22px">4</text></svg><span style="display: flex; flex-direction: column; align-items: center; line-height: 1.4"><strong style="font-size: 16px; color: #3B4652">71 號小廣場</strong><span style="font-size: 13px">下一站</span></span></div>
+<div style="display: flex; flex-direction: column; align-items: center; gap: 8px; color: #4A5562"><svg width="128" height="88.9" viewBox="0 0 72 50" aria-hidden="true" style="display: block; flex: none"><rect x="1" y="1" width="70" height="48" rx="3.5" fill="none" stroke="#8A97A6" stroke-width="1.5" stroke-dasharray="4 3.5"></rect><text x="36" y="34.5" text-anchor="middle" fill="#8A97A6" style="font-family: 'Barlow', 'Noto Sans TC', sans-serif; font-weight: 700; font-size: 22px">5</text></svg><span style="display: flex; flex-direction: column; align-items: center; line-height: 1.4"><strong style="font-size: 16px; color: #3B4652">94–95 號 特展</strong><span style="font-size: 13px">還沒到</span></span></div>
+<div style="display: flex; flex-direction: column; align-items: center; gap: 8px; margin-top: 14px; color: #4A5562"><svg width="128" height="88.9" viewBox="0 0 72 50" aria-hidden="true" style="display: block; flex: none"><rect x="1" y="1" width="70" height="48" rx="3.5" fill="none" stroke="#8A97A6" stroke-width="1.5" stroke-dasharray="4 3.5"></rect><text x="36" y="34.5" text-anchor="middle" fill="#8A97A6" style="font-family: 'Barlow', 'Noto Sans TC', sans-serif; font-weight: 700; font-size: 22px">6</text></svg><span style="display: flex; flex-direction: column; align-items: center; line-height: 1.4"><strong style="font-size: 16px; color: #3B4652">籃球場</strong><span style="font-size: 13px">最後一站</span></span></div>
+</div>
+<p style="margin: 0 4px; font-size: 13px; line-height: 1.7; color: #4A5562">門牌的樣子照著村裡的老門牌做：上面是村名，右邊直寫的「龜山鄉」，是 2014 年改制前的地名。點一塊門牌，可以再聽一次那站的故事。</p>
+</section>
+</sc-if>
+
+<sc-if value="{{isRedeem}}" hint-placeholder-val="{{ false }}">
+<section aria-label="兌換紀念品" style="padding: 16px 16px 24px; display: flex; flex-direction: column; gap: 14px">
+<ol style="list-style: none; margin: 0; padding: 4px 16px; border-radius: 16px; background: #FFFFFF; box-shadow: 0 0 0 1px #DDE2E8">
+<li style="display: grid; grid-template-columns: 30px minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 14px 0; border-bottom: 1px solid #E6EAEF">
+<span class="num" style="width: 28px; height: 28px; border-radius: 6px; background: #E6EAEF; display: flex; align-items: center; justify-content: center; font-size: 16px">1</span>
+<span style="display: flex; flex-direction: column; gap: 6px"><strong style="font-size: 16px">集滿六塊門牌</strong><span aria-hidden="true" style="display: block; height: 6px; border-radius: 3px; background: #E6EAEF"><span style="display: block; width: {{stampPct}}; height: 6px; border-radius: 3px; background: #26427F"></span></span></span>
+<span class="num" style="font-size: 17px">{{stampText}}</span>
+</li>
+<li style="display: grid; grid-template-columns: 30px minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 14px 0; border-bottom: 1px solid #E6EAEF">
+<span class="num" style="width: 28px; height: 28px; border-radius: 6px; background: {{qBadgeBg}}; color: {{qBadgeFg}}; display: flex; align-items: center; justify-content: center; font-size: 16px">2</span>
+<strong style="font-size: 16px">填 4 題小問卷</strong>
+<span class="num" style="font-size: 17px; color: {{qCountColor}}">{{qText}}</span>
+</li>
+<li style="display: grid; grid-template-columns: 30px minmax(0, 1fr); gap: 12px; align-items: center; padding: 14px 0">
+<span class="num" style="width: 28px; height: 28px; border-radius: 6px; background: #E6EAEF; display: flex; align-items: center; justify-content: center; font-size: 16px">3</span>
+<span style="display: flex; flex-direction: column"><strong style="font-size: 16px">到服務台出示兌換券</strong><span style="font-size: 13px; color: #4A5562">每支手機兌換一次</span></span>
+</li>
+</ol>
+
+<section aria-label="小問卷" style="padding: 16px; border-radius: 16px; background: #FFFFFF; box-shadow: 0 0 0 1px #DDE2E8; display: flex; flex-direction: column; gap: 16px">
+<sc-for list="{{questions}}" as="q" hint-placeholder-count="4">
+<fieldset style="margin: 0; padding: 0; border: none; display: flex; flex-direction: column; gap: 8px">
+<legend style="padding: 0; margin-bottom: 8px; font-size: 15px; font-weight: 700">{{q.title}}</legend>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{q.opts}}" as="o" hint-placeholder-count="3">
+<button class="btn opt" type="button" onClick="{{o.pick}}" aria-pressed="{{o.on}}" style="min-height: 44px; padding: 0 14px; border-radius: 10px; border: 1.5px solid {{o.border}}; background: {{o.bg}}; color: {{o.fg}}; font-size: 15px; font-weight: 500; cursor: pointer">{{o.label}}</button>
+</sc-for>
+</div>
+</fieldset>
+</sc-for>
+</section>
+
+<sc-if value="{{locked}}" hint-placeholder-val="{{ true }}">
+<div style="padding: 22px 18px; border-radius: 16px; box-shadow: inset 0 0 0 1.5px #CDD4DC; display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center">
+<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#4A5562" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2"></rect><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"></path></svg>
+<p style="margin: 0; font-size: 15px; line-height: 1.7; color: #3B4652">集滿六塊門牌、填完問卷，<br>兌換券就會出現在這裡。</p>
+<button class="btn b-line" type="button" onClick="{{demoUnlock}}" style="min-height: 44px; padding: 0 16px; border-radius: 12px; border: 1.5px solid #26427F; background: transparent; color: #26427F; font-weight: 700; font-size: 14px; cursor: pointer">示範：看集滿後的兌換券</button>
+</div>
+</sc-if>
+<sc-if value="{{unlocked}}" hint-placeholder-val="{{ false }}">
+<div class="nv" style="padding: 22px 18px 18px; border-radius: 18px; background: #142231; color: #EFEBE2; display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center">
+<p style="margin: 0; font-weight: 900; font-size: 22px; letter-spacing: 0.08em; color: #FFFFFF">兌換券</p>
+<div style="padding: 6px; border-radius: 8px; background: #26427F"><div style="padding: 10px; border-radius: 4px; background: #FFFFFF; box-shadow: 0 0 0 2px #F1F4F9"><svg width="150" height="150" viewBox="0 0 21 21" shape-rendering="crispEdges" role="img" aria-label="兌換券 QR Code" style="display: block"><path d="M0 0.5h7m2 0h1m1 0h1m2 0h7m-21 1h1m5 0h1m1 0h3m3 0h1m5 0h1m-21 1h1m1 0h3m1 0h1m3 0h2m2 0h1m1 0h3m1 0h1m-21 1h1m1 0h3m1 0h1m2 0h1m1 0h2m1 0h1m1 0h3m1 0h1m-21 1h1m1 0h3m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h3m1 0h1m-21 1h1m5 0h1m2 0h1m1 0h1m2 0h1m5 0h1m-21 1h7m1 0h1m1 0h1m1 0h1m1 0h7m-12 1h4m-13 1h1m1 0h1m1 0h1m1 0h1m3 0h3m3 0h1m2 0h1m-20 1h3m2 0h1m2 0h1m3 0h6m-17 1h1m1 0h10m1 0h2m1 0h3m-20 1h1m1 0h1m1 0h1m3 0h2m5 0h1m1 0h1m-18 1h2m1 0h6m1 0h1m1 0h1m1 0h2m2 0h2m-12 1h2m2 0h4m-16 1h7m3 0h1m1 0h1m4 0h1m1 0h2m-21 1h1m5 0h1m4 0h1m1 0h1m1 0h3m1 0h2m-21 1h1m1 0h3m1 0h1m1 0h3m1 0h2m3 0h1m-18 1h1m1 0h3m1 0h1m3 0h2m1 0h1m2 0h2m1 0h1m-20 1h1m1 0h3m1 0h1m1 0h1m8 0h1m2 0h1m-21 1h1m5 0h1m2 0h3m1 0h1m1 0h2m2 0h2m-21 1h7m1 0h3m1 0h2m2 0h3m1 0h1" stroke="#16202B" stroke-width="1" fill="none"></path></svg></div></div>
+<p class="num" style="margin: 0; font-size: 22px; letter-spacing: 0.12em; color: #FFFFFF">DEMO-0347</p>
+<p style="margin: 0; font-size: 14px; color: #C9D3DE">給服務台人員掃，三選一：紀念品、工作坊折扣、下季特展優先預約</p>
+<button class="btn b-ghost" type="button" onClick="{{demoLock}}" style="min-height: 44px; padding: 0 14px; border: none; border-radius: 12px; background: #22354A; color: #EFEBE2; font-size: 14px; font-weight: 700; cursor: pointer">回到目前進度</button>
+</div>
+</sc-if>
+<p style="margin: 0 4px; font-size: 12px; color: #5F6B78">兌換方式與紀念品為企劃示意，以園區公告為準。</p>
+</section>
+</sc-if>
+
+</main>
+<nav aria-label="主選單" style="flex: none; position: relative; z-index: 4; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); align-items: end; height: calc(70px + env(safe-area-inset-bottom, 0px)); box-sizing: border-box; padding: 0 4px calc(10px + env(safe-area-inset-bottom, 0px)); background: #FFFFFF; border-top: 1px solid #D8DDE3"><a class="tab" href="./" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; height: 54px; color: #5A6470; text-decoration: none; font-size: 12px; font-weight: 500"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11L12 4.5L20 11M6 9.6V19.5H18V9.6M10 19.5V14.5H14V19.5"></path></svg>首頁</a><a class="tab" href="route.html" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; height: 54px; color: #5A6470; text-decoration: none; font-size: 12px; font-weight: 500"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 20.5a2 2 0 1 0 0-4a2 2 0 1 0 0 4zM6 16.5c0-3.5 2.5-4.5 6-4.5s6-1 6-4M18 3.5c-1.7 0-3 1.3-3 2.9c0 2 3 4.6 3 4.6s3-2.6 3-4.6c0-1.6-1.3-2.9-3-2.9z"></path></svg>路線</a><a class="btn" href="scan.html" style="display: flex; flex-direction: column; align-items: center; gap: 3px; margin-top: -30px; color: #5A6470; text-decoration: none; font-size: 12px; font-weight: 700"><span style="width: 62px; height: 62px; border-radius: 50%; background: #B03A2E; box-shadow: 0 0 0 5px #FFFFFF, 0 10px 20px -8px rgba(28, 27, 24, 0.55); display: flex; align-items: center; justify-content: center; color: #FFFFFF"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V5.5A1.5 1.5 0 0 1 5.5 4H9M15 4h3.5A1.5 1.5 0 0 1 20 5.5V9M20 15v3.5a1.5 1.5 0 0 1-1.5 1.5H15M9 20H5.5A1.5 1.5 0 0 1 4 18.5V15M7.5 12h9"></path></svg></span>掃章</a><a class="tab" href="ledger.html" aria-current="page" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; height: 54px; color: #26427F; text-decoration: none; font-size: 12px; font-weight: 700"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.6 6h14.8A1.6 1.6 0 0 1 21 7.6v9.3a1.6 1.6 0 0 1-1.6 1.6H4.6A1.6 1.6 0 0 1 3 16.9V7.6A1.6 1.6 0 0 1 4.6 6zM16 6v12.5M3 10h13"></path></svg>門牌牆</a><a class="tab" href="info.html" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; height: 54px; color: #5A6470; text-decoration: none; font-size: 12px; font-weight: 500"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.8a8.2 8.2 0 1 0 0 16.4a8.2 8.2 0 1 0 0-16.4zM12 11v5M12 7.7v.2"></path></svg>資訊</a></nav>
+</div>
+</template>
+<script src="../../dc-lite.js"></script>
+<script>
+class Component extends DCLogic {
+  renderVals() {
+    const s = this.state || {};
+    const tab = s.tab || 'book';
+    const ans = s.ans || {};
+    const demo = !!s.demo;
+    const Q = [
+      ['今天最喜歡哪一站？', ['村口', '方伯雜貨店', '榕樹廣場', '71 號小廣場', '特展', '籃球場']],
+      ['故事的長度？', ['太短', '剛好', '太長']],
+      ['會推薦朋友來嗎？', ['會', '也許', '不會']],
+      ['怎麼知道這裡的？', ['朋友', '網路', '學校', '路過']]
+    ];
+    const questions = Q.map((q, qi) => ({
+      title: (qi + 1) + '. ' + q[0],
+      opts: q[1].map((label, oi) => {
+        const on = ans[qi] === oi;
+        return {
+          label: label, on: on,
+          bg: on ? '#26427F' : '#FFFFFF', fg: on ? '#FFFFFF' : '#16202B', border: on ? '#26427F' : '#CDD4DC',
+          pick: () => { const a = Object.assign({}, (this.state && this.state.ans) || {}); a[qi] = oi; this.setState({ ans: a }); }
+        };
+      })
+    }));
+    const done = Object.keys(ans).length;
+    const stamps = demo ? 6 : 3;
+    const seg = (on) => on ? { bg: '#FFFFFF', fg: '#16202B' } : { bg: 'transparent', fg: '#C9D3DE' };
+    const b = seg(tab === 'book'), r = seg(tab === 'redeem');
+    const full = demo || done === 4;
+    return {
+      isBook: tab === 'book', isRedeem: tab === 'redeem',
+      showBook: () => this.setState({ tab: 'book' }),
+      showRedeem: () => this.setState({ tab: 'redeem' }),
+      bookBg: b.bg, bookFg: b.fg,
+      redeemBg: r.bg, redeemFg: r.fg,
+      questions: questions,
+      stampPct: Math.round(stamps / 6 * 100) + '%',
+      stampText: stamps + ' / 6',
+      qText: (demo ? 4 : done) + ' / 4',
+      qBadgeBg: full ? '#26427F' : '#E6EAEF',
+      qBadgeFg: full ? '#FFFFFF' : '#16202B',
+      qCountColor: full ? '#26427F' : '#16202B',
+      locked: !demo, unlocked: demo,
+      demoUnlock: () => this.setState({ demo: true }),
+      demoLock: () => this.setState({ demo: false })
+    };
+  }
+}
+DCLite.mount(typeof Component === "function" ? Component : null);
+</script>
+</body>
+</html>

@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#F3F0E8">
+<title>散步帳 A・首頁</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&amp;family=Noto+Serif+TC:wght@400;600;900&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#1F2122}
+::selection{background:#DCE8CF;color:#1C1B18}
+a{color:#2F5527;text-underline-offset:3px}
+.btn{transition:transform 160ms cubic-bezier(0.23,1,0.32,1),background-color 180ms ease,color 180ms ease,box-shadow 180ms ease}.btn:active{transform:scale(0.97)}
+.b-solid:hover{background:#2F5527 !important}.b-line:hover{background:#DCE8CF !important}.b-ghost:hover{background:rgba(255,255,255,0.16) !important}
+.tab{transition:color 160ms ease}.tab:hover{color:#1C1B18 !important}
+.row{transition:background-color 160ms ease}.row:hover{background:#F1ECE2 !important}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #3D6B33;outline-offset:2px}
+.scroll{scrollbar-width:none}.scroll::-webkit-scrollbar{display:none}
+input,select,button{font:inherit}input{caret-color:#3D6B33}
+.vt{writing-mode:vertical-rl;text-orientation:mixed}
+@media (prefers-reduced-motion:reduce){.btn,.tab,.row{transition:none}.btn:active{transform:none}}
+</style>
+<style>
+a,button{-webkit-tap-highlight-color:transparent}
+@supports (-webkit-touch-callout:none){input,select,textarea{font-size:16px!important}}
+html,body{margin:0;background:#F3F0E8}
+@media (min-width:540px){html,body{background:#E2DFD8}.app-shell{box-shadow:0 0 0 1px rgba(0,0,0,.07),0 30px 80px rgba(0,0,0,.14)}}
+</style>
+</head>
+<body>
+<div id="dc-root"></div>
+<template id="dc-tpl">
+<div class="app-shell" style="width: 100%; max-width: 480px; margin: 0 auto; height: 100vh; height: 100dvh; position: relative; display: flex; flex-direction: column; overflow: hidden; background: #F3F0E8; color: #1C1B18; font-family: 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', system-ui, sans-serif; font-size: 16px; line-height: 1.6">
+
+<main class="scroll" style="flex: 1; min-height: 0; overflow-y: auto">
+
+<section style="position: relative; height: 330px; background: #262927; color: #FFFFFF">
+<img src="../../img/now1.jpg" alt="今天的眷村巷弄：眷舍、老樹和掛在樹間的國旗串" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 42% 50%; display: block">
+<div aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(16, 17, 16, 0.62) 0%, rgba(16, 17, 16, 0) 32%, rgba(16, 17, 16, 0) 46%, rgba(16, 17, 16, 0.8) 100%)"></div>
+<div style="position: absolute; left: 20px; right: 20px; top: 58px; display: flex; align-items: center; justify-content: space-between">
+<span style="display: flex; align-items: center; gap: 10px; font-family: 'Noto Serif TC', 'Songti TC', serif; font-weight: 600; font-size: 17px; letter-spacing: 0.14em"><svg width="22" height="22" viewBox="0 0 28 28" aria-hidden="true"><rect x="1.5" y="1.5" width="25" height="25" fill="none" stroke="currentColor" stroke-width="2"></rect><path d="M14 1.5v25M1.5 14h25" stroke="currentColor" stroke-width="2"></path></svg>憲光二村散步帳</span>
+</div>
+<div style="position: absolute; left: 20px; right: 20px; bottom: 60px; display: flex; flex-direction: column; gap: 10px">
+<p style="margin: 0; display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 500"><span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 50%; background: {{todayDot}}"></span>{{todayLine}}</p>
+<h1 style="margin: 0; font-family: 'Noto Serif TC', 'Songti TC', serif; font-weight: 600; font-size: 28px; line-height: 1.45; letter-spacing: 0.08em; text-shadow: 0 2px 16px rgba(0, 0, 0, 0.35)">到眷村散步，<br>一站一個老故事</h1>
+</div>
+</section>
+
+<section aria-label="我的集章" style="position: relative; z-index: 1; margin: -38px 16px 0; padding: 16px 16px 14px; border-radius: 16px; background: #FBFAF6; box-shadow: 0 14px 30px -20px rgba(28, 27, 24, 0.55), 0 0 0 1px rgba(28, 27, 24, 0.06); display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; align-items: baseline; justify-content: space-between">
+<h2 style="margin: 0; font-size: 15px; font-weight: 700">我的集章</h2>
+<p style="margin: 0; font-family: 'Noto Serif TC', 'Songti TC', serif; font-variant-numeric: tabular-nums; color: #4A463F"><strong style="font-size: 30px; line-height: 1; font-weight: 600; color: #B23A2C">2</strong><span style="font-size: 17px"> / 6</span></p>
+</div>
+<a href="ledger.html" aria-label="打開集章冊，已集 2 個章，共 6 個" style="display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); justify-items: center; text-decoration: none">
+<svg width="46" height="46" viewBox="0 0 64 64" role="img" aria-label="村口的章" style="display: block; flex: none; transform: rotate(-8deg)"><circle cx="32" cy="32" r="29" fill="none" stroke="#B23A2C" stroke-width="2.5"></circle><circle cx="32" cy="32" r="24.5" fill="none" stroke="#B23A2C" stroke-width="1"></circle><path d="M12 21L24 12L36 21M15 21V37M33 21V37M20 37V27H28V37M10 37H38M14 41H34" transform="translate(12.8 12.8) scale(0.8)" fill="none" stroke="#B23A2C" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+<svg width="46" height="46" viewBox="0 0 64 64" role="img" aria-label="方伯雜貨店的章" style="display: block; flex: none; transform: rotate(6deg)"><circle cx="32" cy="32" r="29" fill="none" stroke="#B23A2C" stroke-width="2.5"></circle><circle cx="32" cy="32" r="24.5" fill="none" stroke="#B23A2C" stroke-width="1"></circle><path d="M13 38L16.5 26H31.5L35 38ZM20.5 32.5a3.5 3.5 0 1 0 7 0a3.5 3.5 0 1 0 -7 0M10 20.5C14 14.5 34 14.5 38 20.5M10 20.5V24H16V21.5M38 20.5V24H32V21.5" transform="translate(12.8 12.8) scale(0.8)" fill="none" stroke="#B23A2C" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+<svg width="46" height="46" viewBox="0 0 64 64" aria-hidden="true" style="display: block; flex: none"><circle cx="32" cy="32" r="29" fill="none" stroke="#3D6B33" stroke-width="1.5" stroke-dasharray="4 5"></circle><text x="32" y="39" text-anchor="middle" fill="#3D6B33" style="font-family: 'Noto Serif TC', serif; font-size: 20px">3</text></svg>
+<svg width="46" height="46" viewBox="0 0 64 64" aria-hidden="true" style="display: block; flex: none"><circle cx="32" cy="32" r="29" fill="none" stroke="#A9A293" stroke-width="1.5" stroke-dasharray="4 5"></circle><text x="32" y="39" text-anchor="middle" fill="#A9A293" style="font-family: 'Noto Serif TC', serif; font-size: 20px">4</text></svg>
+<svg width="46" height="46" viewBox="0 0 64 64" aria-hidden="true" style="display: block; flex: none"><circle cx="32" cy="32" r="29" fill="none" stroke="#A9A293" stroke-width="1.5" stroke-dasharray="4 5"></circle><text x="32" y="39" text-anchor="middle" fill="#A9A293" style="font-family: 'Noto Serif TC', serif; font-size: 20px">5</text></svg>
+<svg width="46" height="46" viewBox="0 0 64 64" aria-hidden="true" style="display: block; flex: none"><circle cx="32" cy="32" r="29" fill="none" stroke="#A9A293" stroke-width="1.5" stroke-dasharray="4 5"></circle><text x="32" y="39" text-anchor="middle" fill="#A9A293" style="font-family: 'Noto Serif TC', serif; font-size: 20px">6</text></svg>
+</a>
+<p style="margin: 0; font-size: 14px; line-height: 1.6; color: #4A463F">再集 4 個章、填 4 題小問卷，就能到服務台換紀念品（企劃示意）。</p>
+</section>
+
+<section aria-labelledby="next-a" style="margin: 14px 16px 0; padding: 18px 18px 16px; border-radius: 16px; background: #E4ECDA; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; gap: 14px; align-items: flex-start">
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px">
+<p style="margin: 0; display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 700; color: #2F5527"><span style="width: 22px; height: 22px; box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; border-radius: 3px; background: #2D5B8C; box-shadow: inset 0 0 0 1.5px #2D5B8C, inset 0 0 0 2.5px #D5E1EE; color: #FFFFFF; font-size: 13px">3</span>下一站</p>
+<h2 id="next-a" style="margin: 0; font-family: 'Noto Serif TC', 'Songti TC', serif; font-weight: 600; font-size: 26px; line-height: 1.35; letter-spacing: 0.08em">榕樹廣場</h2>
+<p style="margin: 0; font-size: 15px; line-height: 1.7; color: #33402C">村子中央的大榕樹。過年全村在這裡團拜，樹下的鞦韆是很多住戶的童年。</p>
+</div>
+<div style="flex: none; padding-top: 6px; opacity: 0.9"><svg width="66" height="66" viewBox="0 0 64 64" role="img" aria-label="榕樹廣場的章" style="display: block; flex: none; transform: rotate(-6deg)"><circle cx="32" cy="32" r="29" fill="none" stroke="#B23A2C" stroke-width="2.5"></circle><circle cx="32" cy="32" r="24.5" fill="none" stroke="#B23A2C" stroke-width="1"></circle><path d="M9 25C9 17.5 15.5 12 24 12S39 17.5 39 25C39 27 37.5 28.5 35.5 28.5H12.5C10.5 28.5 9 27 9 25ZM21.5 28.5V40M26.5 28.5V40M14 40H34M15 28.5V33M18 28.5V31M31 28.5V36M36 28.5V36M29.5 36H37.5" transform="translate(12.8 12.8) scale(0.8)" fill="none" stroke="#B23A2C" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></div>
+</div>
+<div style="display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px">
+<a class="btn b-solid" href="scan.html" style="height: 54px; border-radius: 12px; background: #3D6B33; color: #FFFFFF; display: flex; align-items: center; justify-content: center; gap: 8px; text-decoration: none; font-weight: 700; font-size: 17px; letter-spacing: 0.04em"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V5.5A1.5 1.5 0 0 1 5.5 4H9M15 4h3.5A1.5 1.5 0 0 1 20 5.5V9M20 15v3.5a1.5 1.5 0 0 1-1.5 1.5H15M9 20H5.5A1.5 1.5 0 0 1 4 18.5V15M7.5 12h9"></path></svg>到了，掃章</a>
+<a class="btn b-line" href="route.html" style="height: 54px; padding: 0 18px; box-sizing: border-box; border-radius: 12px; border: 1.5px solid #3D6B33; color: #2F5527; display: flex; align-items: center; text-decoration: none; font-weight: 700; font-size: 16px">看路線</a>
+</div>
+</section>
+
+<section aria-labelledby="now-a" style="margin-top: 30px; display: flex; flex-direction: column; gap: 12px">
+<div style="padding: 0 20px; display: flex; align-items: baseline; justify-content: space-between; gap: 12px">
+<h2 id="now-a" style="margin: 0; font-family: 'Noto Serif TC', 'Songti TC', serif; font-weight: 600; font-size: 21px; letter-spacing: 0.1em">正在展出</h2>
+<span style="font-size: 13px; color: #5E594F">展到 2027/2/28・免費</span>
+</div>
+<div class="scroll" style="display: flex; gap: 12px; overflow-x: auto; padding: 0 20px 4px; scroll-snap-type: x mandatory; scroll-padding-left: 20px">
+<article style="flex: none; width: 236px; scroll-snap-align: start; display: flex; flex-direction: column; gap: 8px">
+<div style="height: 168px; box-sizing: border-box; padding: 12px; border-radius: 12px; background: #1F2122; color: #EEEAE1; display: flex"><div style="flex: 1; display: flex; flex-direction: row-reverse; align-items: center; justify-content: center; gap: 12px; border: 1px solid rgba(238, 234, 225, 0.3); border-radius: 4px"><span class="vt" style="font-family: 'Noto Serif TC', 'Songti TC', serif; font-weight: 600; font-size: 15px; letter-spacing: 0.22em">等待成家的年代</span><span class="vt" style="font-size: 11px; letter-spacing: 0.3em; color: #B3AEA4">軍中婚姻制度</span><span class="vt" style="align-self: flex-end; margin-bottom: 12px; padding: 5px 3px; border-radius: 2px; background: #A63A2B; color: #FFFFFF; font-size: 11px; line-height: 1; letter-spacing: 0.24em">特展</span></div></div>
+<div><h3 style="margin: 0; font-size: 16px; font-weight: 700">等待成家的年代</h3><p style="margin: 0; font-size: 13px; color: #5E594F">94–95 號・結婚申請書與口述影像</p></div>
+</article>
+<article style="flex: none; width: 236px; scroll-snap-align: start; display: flex; flex-direction: column; gap: 8px">
+<img src="../../img/plates.jpg" alt="展區牆上的藍色與紅色門牌" style="width: 236px; height: 168px; border-radius: 12px; object-fit: cover; object-position: 50% 30%; display: block">
+<div><h3 style="margin: 0; font-size: 16px; font-weight: 700">你好，老朋友</h3><p style="margin: 0; font-size: 13px; color: #5E594F">99 號・遷村 20 年的門牌牆</p></div>
+</article>
+</div>
+</section>
+
+<section aria-label="出發前看一下" style="margin: 26px 16px 22px; padding: 2px 16px; border-radius: 16px; background: #FBFAF6; box-shadow: 0 0 0 1px #E3DDD0">
+<a class="row" href="info.html" style="display: flex; gap: 12px; align-items: center; margin: 0 -16px; padding: 14px 16px; border-bottom: 1px solid #ECE6DA; text-decoration: none; color: #1C1B18; font-size: 15px"><span aria-hidden="true" style="flex: none; width: 8px; height: 8px; border-radius: 50%; background: #A63A2B"></span><span style="flex: 1">第 9–11 排修復中，圍籬內請勿進入</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8A8479" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></a>
+<a class="row" href="info.html" style="display: flex; gap: 12px; align-items: center; margin: 0 -16px; padding: 14px 16px; border-bottom: 1px solid #ECE6DA; text-decoration: none; color: #1C1B18; font-size: 15px"><span aria-hidden="true" style="flex: none; width: 8px; height: 8px; border-radius: 50%; background: #8DB86B"></span><span style="flex: 1">巷弄窄、雨天濕滑，穿好走的鞋</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8A8479" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></a>
+<a class="row" href="info.html" style="display: flex; gap: 12px; align-items: center; margin: 0 -16px; padding: 14px 16px; text-decoration: none; color: #1C1B18; font-size: 15px"><span aria-hidden="true" style="flex: none; width: 8px; height: 8px; border-radius: 50%; background: #8DB86B"></span><span style="flex: 1">廁所、哺乳室與無障礙空間</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8A8479" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></a>
+</section>
+
+<p style="margin: 0; padding: 6px 24px 28px; font-size: 12px; line-height: 1.6; text-align: center; color: #5E594F">學生課堂企劃作品，不是園區官方 App。</p>
+</main>
+<nav aria-label="主選單" style="flex: none; position: relative; z-index: 4; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); align-items: end; height: calc(70px + env(safe-area-inset-bottom, 0px)); box-sizing: border-box; padding: 0 4px calc(10px + env(safe-area-inset-bottom, 0px)); background: #FBFAF6; border-top: 1px solid #DDD6C8"><a class="tab" href="./" aria-current="page" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; height: 54px; color: #2F5527; text-decoration: none; font-size: 12px; font-weight: 700"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11L12 4.5L20 11M6 9.6V19.5H18V9.6M10 19.5V14.5H14V19.5"></path></svg>首頁</a><a class="tab" href="route.html" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; height: 54px; color: #5E594F; text-decoration: none; font-size: 12px; font-weight: 500"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 20.5a2 2 0 1 0 0-4a2 2 0 1 0 0 4zM6 16.5c0-3.5 2.5-4.5 6-4.5s6-1 6-4M18 3.5c-1.7 0-3 1.3-3 2.9c0 2 3 4.6 3 4.6s3-2.6 3-4.6c0-1.6-1.3-2.9-3-2.9z"></path></svg>路線</a><a class="btn" href="scan.html" style="display: flex; flex-direction: column; align-items: center; gap: 3px; margin-top: -30px; color: #5E594F; text-decoration: none; font-size: 12px; font-weight: 700"><span style="width: 62px; height: 62px; border-radius: 50%; background: #3D6B33; box-shadow: 0 0 0 5px #FBFAF6, 0 10px 20px -8px rgba(28, 27, 24, 0.55); display: flex; align-items: center; justify-content: center; color: #FFFFFF"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V5.5A1.5 1.5 0 0 1 5.5 4H9M15 4h3.5A1.5 1.5 0 0 1 20 5.5V9M20 15v3.5a1.5 1.5 0 0 1-1.5 1.5H15M9 20H5.5A1.5 1.5 0 0 1 4 18.5V15M7.5 12h9"></path></svg></span>掃章</a><a class="tab" href="ledger.html" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; height: 54px; color: #5E594F; text-decoration: none; font-size: 12px; font-weight: 500"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.8a8.2 8.2 0 1 0 0 16.4a8.2 8.2 0 1 0 0-16.4zM12 6.6a5.4 5.4 0 1 0 0 10.8a5.4 5.4 0 1 0 0-10.8zM10 10.2h4v3.6h-4z"></path></svg>集章</a><a class="tab" href="info.html" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; height: 54px; color: #5E594F; text-decoration: none; font-size: 12px; font-weight: 500"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.8a8.2 8.2 0 1 0 0 16.4a8.2 8.2 0 1 0 0-16.4zM12 11v5M12 7.7v.2"></path></svg>資訊</a></nav>
+</div>
+</template>
+<script src="../../dc-lite.js"></script>
+<script>
+class Component extends DCLogic {
+  renderVals() {
+    const now = new Date();
+    const day = now.getDay();
+    const h = now.getHours() + now.getMinutes() / 60;
+    let line, open;
+    if (day === 1) { line = '今天週一休園，週二 09:00 開門'; open = false; }
+    else if (h < 9) { line = '今天 09:00 開門，開到 18:00'; open = true; }
+    else if (h >= 18) { line = '今天已經閉園，' + (day === 0 ? '週二' : '明天') + ' 09:00 開門'; open = false; }
+    else { line = '開放中，今天開到 18:00'; open = true; }
+    return { todayLine: line, todayDot: open ? '#A9D18B' : '#C9C5BC' };
+  }
+}
+DCLite.mount(typeof Component === "function" ? Component : null);
+</script>
+</body>
+</html>

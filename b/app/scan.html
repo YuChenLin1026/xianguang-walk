@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0F1822">
+<title>散步帳 B・掃章</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@600;700&amp;family=Barlow+Condensed:wght@500;600&amp;family=Noto+Sans+TC:wght@400;500;700;900&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0F1822}
+::selection{background:#D3DDEA;color:#16202B}
+a{color:#26427F;text-underline-offset:3px}
+.btn{transition:transform 160ms cubic-bezier(0.23,1,0.32,1),background-color 180ms ease,color 180ms ease,box-shadow 180ms ease}.btn:active{transform:scale(0.97)}
+.b-red:hover{background:#952F25 !important}.b-blue:hover{background:#1D3566 !important}.b-line:hover{background:#E4EAF2 !important}.b-ghost:hover{background:rgba(255,255,255,0.18) !important}
+.tab{transition:color 160ms ease}.tab:hover{color:#16202B !important}
+.row{transition:background-color 160ms ease}.row:hover{background:#F3F6F9 !important}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid #26427F;outline-offset:2px}
+.nv a:focus-visible,.nv button:focus-visible{outline-color:#FFFFFF}
+.scroll{scrollbar-width:none}.scroll::-webkit-scrollbar{display:none}
+input,button{font:inherit}input{caret-color:#26427F}
+.num{font-family:'Barlow','Noto Sans TC',sans-serif;font-variant-numeric:tabular-nums}
+.vt{writing-mode:vertical-rl;text-orientation:mixed}
+@media (prefers-reduced-motion:reduce){.btn,.tab,.row{transition:none}.btn:active{transform:none}}
+</style>
+<style>
+@keyframes hang{from{opacity:0;transform:translateY(-44px) rotate(-14deg) scale(1.12)}}
+@keyframes sweep{from{transform:translateY(0)}to{transform:translateY(226px)}}
+@keyframes rise{from{transform:translateY(24px);opacity:0}}
+.hang{transform-origin:50% 0;animation:hang 620ms cubic-bezier(0.34,1.4,0.64,1) 120ms both;animation-timing-function:linear(0,0.064,0.216,0.403,0.59,0.754,0.886,0.98,1.041,1.074,1.086,1.082,1.071,1.055,1.039,1.024,1.012,1.003,0.997,0.994,0.993,0.993,0.994,0.995,0.996,0.998,0.999,1,1)}
+.sweep{animation:sweep 2.2s cubic-bezier(0.45,0,0.55,1) infinite alternate}
+.rise{animation:rise 320ms cubic-bezier(0.23,1,0.32,1) both}
+.key:hover{background:#F3F6F9 !important}
+@media (prefers-reduced-motion:reduce){.hang,.sweep,.rise{animation:none}}
+</style>
+<style>
+a,button{-webkit-tap-highlight-color:transparent}
+@supports (-webkit-touch-callout:none){input,select,textarea{font-size:16px!important}}
+html,body{margin:0;background:#0F1822}
+@media (min-width:540px){html,body{background:#090E14}.app-shell{box-shadow:0 0 0 1px rgba(0,0,0,.35),0 30px 80px rgba(0,0,0,.45)}}
+</style>
+</head>
+<body>
+<div id="dc-root"></div>
+<template id="dc-tpl">
+<div class="app-shell nv" style="width: 100%; max-width: 480px; margin: 0 auto; height: 100vh; height: 100dvh; position: relative; overflow: hidden; background: #0F1822; color: #FFFFFF; font-family: 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', system-ui, sans-serif; font-size: 16px; line-height: 1.6">
+<img src="../../img/lane3.jpg" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; display: block; filter: saturate(0.8) brightness(0.9)">
+
+
+<div style="position: absolute; left: 16px; right: 16px; top: 54px; z-index: 3; display: grid; grid-template-columns: 48px 1fr 48px; align-items: center">
+<a class="btn b-ghost" href="./" aria-label="關閉掃描" style="width: 48px; height: 48px; border-radius: 50%; background: rgba(15, 24, 34, 0.5); color: #FFFFFF; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></a>
+<p style="margin: 0; text-align: center; font-size: 17px; font-weight: 700; letter-spacing: 0.08em">掃章</p>
+<button class="btn b-ghost" type="button" onClick="{{toggleTorch}}" aria-pressed="{{torch}}" aria-label="手電筒" style="width: 48px; height: 48px; border: none; border-radius: 50%; background: {{torchBg}}; color: {{torchFg}}; display: flex; align-items: center; justify-content: center; cursor: pointer"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3h8l-1.5 5H9.5ZM9.5 8v12.5h5V8M12 12.5v2.5"></path></svg></button>
+</div>
+
+<button type="button" onClick="{{simulate}}" aria-label="把門牌章上的 QR Code 對準框框（示範：點一下就當作掃到）" style="position: absolute; z-index: 2; top: 150px; left: 65px; width: 260px; height: 260px; padding: 0; border: none; border-radius: 14px; background: transparent; box-shadow: 0 0 0 1200px rgba(15, 24, 34, 0.64); cursor: pointer">
+<span aria-hidden="true" style="position: absolute; left: 26px; top: 30px; width: 208px; height: 196px; box-sizing: border-box; padding: 14px 14px 12px; border-radius: 6px; background: #F4F1EA; color: #16202B; box-shadow: 0 18px 30px -16px rgba(0, 0, 0, 0.7); transform: perspective(700px) rotateX(9deg) rotate(-3deg); display: flex; flex-direction: column; align-items: center; gap: 10px">
+<span style="font-size: 12px; font-weight: 700; color: #4A5562; letter-spacing: 0.06em">第 3 站・榕樹廣場</span>
+<svg width="132" height="91.7" viewBox="0 0 72 50" role="img" aria-label="榕樹廣場的門牌章" style="display: block; flex: none; overflow: visible; transform: rotate(0deg)"><rect x="0.5" y="0.5" width="71" height="49" rx="3.4" fill="#26427F"></rect><rect x="2.7" y="2.7" width="66.6" height="44.6" rx="1.6" fill="none" stroke="#F1F4F9" stroke-width="1.3"></rect><path d="M55.6 2.7V47.3M2.7 15.4H55.6" stroke="#F1F4F9" stroke-width="1.3" fill="none"></path><text x="29.2" y="12.1" text-anchor="middle" fill="#FFFFFF" style="font-family: 'Noto Sans TC', sans-serif; font-weight: 700; font-size: 8.2px; letter-spacing: 1.1px">憲光二村</text><g fill="#FFFFFF" style="font-family: 'Noto Sans TC', sans-serif; font-weight: 700; font-size: 8.2px" text-anchor="middle"><text x="62.6" y="18.8">龜</text><text x="62.6" y="29.2">山</text><text x="62.6" y="39.6">鄉</text></g><text x="29.2" y="41.6" text-anchor="middle" fill="#FFFFFF" style="font-family: 'Barlow', 'Noto Sans TC', sans-serif; font-weight: 700; font-size: 25px">3</text></svg>
+<span style="display: flex; align-items: center; gap: 10px"><svg width="48" height="48" viewBox="0 0 21 21" shape-rendering="crispEdges" style="display: block; background: #FFFFFF; padding: 2px"><path d="M0 0.5h7m2 0h1m1 0h1m2 0h7m-21 1h1m5 0h1m1 0h3m3 0h1m5 0h1m-21 1h1m1 0h3m1 0h1m3 0h2m2 0h1m1 0h3m1 0h1m-21 1h1m1 0h3m1 0h1m2 0h1m1 0h2m1 0h1m1 0h3m1 0h1m-21 1h1m1 0h3m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h3m1 0h1m-21 1h1m5 0h1m2 0h1m1 0h1m2 0h1m5 0h1m-21 1h7m1 0h1m1 0h1m1 0h1m1 0h7m-12 1h4m-13 1h1m1 0h1m1 0h1m1 0h1m3 0h3m3 0h1m2 0h1m-20 1h3m2 0h1m2 0h1m3 0h6m-17 1h1m1 0h10m1 0h2m1 0h3m-20 1h1m1 0h1m1 0h1m3 0h2m5 0h1m1 0h1m-18 1h2m1 0h6m1 0h1m1 0h1m1 0h2m2 0h2m-12 1h2m2 0h4m-16 1h7m3 0h1m1 0h1m4 0h1m1 0h2m-21 1h1m5 0h1m4 0h1m1 0h1m1 0h3m1 0h2m-21 1h1m1 0h3m1 0h1m1 0h3m1 0h2m3 0h1m-18 1h1m1 0h3m1 0h1m3 0h2m1 0h1m2 0h2m1 0h1m-20 1h1m1 0h3m1 0h1m1 0h1m8 0h1m2 0h1m-21 1h1m5 0h1m2 0h3m1 0h1m1 0h2m2 0h2m-21 1h7m1 0h3m1 0h2m2 0h3m1 0h1" stroke="#16202B" stroke-width="1" fill="none"></path></svg><span style="display: flex; flex-direction: column; align-items: flex-start; line-height: 1.3"><span style="font-size: 10px; color: #4A5562">章號</span><span class="num" style="font-size: 19px; letter-spacing: 0.1em">2603</span></span></span>
+</span>
+<span aria-hidden="true" style="position: absolute; inset: 0; border-radius: 14px; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.25)"></span>
+<span aria-hidden="true" style="position: absolute; left: -2px; top: -2px; width: 40px; height: 40px; border-left: 5px solid #FFFFFF; border-top: 5px solid #FFFFFF; border-top-left-radius: 16px"></span>
+<span aria-hidden="true" style="position: absolute; right: -2px; top: -2px; width: 40px; height: 40px; border-right: 5px solid #FFFFFF; border-top: 5px solid #FFFFFF; border-top-right-radius: 16px"></span>
+<span aria-hidden="true" style="position: absolute; left: -2px; bottom: -2px; width: 40px; height: 40px; border-left: 5px solid #FFFFFF; border-bottom: 5px solid #FFFFFF; border-bottom-left-radius: 16px"></span>
+<span aria-hidden="true" style="position: absolute; right: -2px; bottom: -2px; width: 40px; height: 40px; border-right: 5px solid #FFFFFF; border-bottom: 5px solid #FFFFFF; border-bottom-right-radius: 16px"></span>
+<sc-if value="{{isScan}}" hint-placeholder-val="{{ true }}"><span class="sweep" aria-hidden="true" style="position: absolute; left: 18px; right: 18px; top: 16px; height: 2px; border-radius: 2px; background: #9DBCE8"></span></sc-if>
+</button>
+
+<div style="position: absolute; z-index: 2; left: 24px; right: 24px; top: 430px; text-align: center; display: flex; flex-direction: column; gap: 2px">
+<p style="margin: 0; font-size: 17px; font-weight: 700">把門牌章上的 QR Code 放進框裡</p>
+<p style="margin: 0; font-size: 14px; color: rgba(255, 255, 255, 0.82)">對準了會自動收進門牌牆，不用按快門</p>
+</div>
+
+<sc-if value="{{isScan}}" hint-placeholder-val="{{ true }}">
+<section aria-label="其他集章方式" style="position: absolute; z-index: 3; left: 0; right: 0; bottom: 0; padding: 20px 20px 34px; border-radius: 24px 24px 0 0; background: #FFFFFF; color: #16202B; display: flex; flex-direction: column; gap: 12px">
+<button class="btn b-line" type="button" onClick="{{openKeypad}}" style="height: 56px; border: 1.5px solid #26427F; border-radius: 14px; background: transparent; color: #26427F; display: flex; align-items: center; justify-content: center; gap: 10px; font-weight: 700; font-size: 17px; cursor: pointer"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="6" cy="6" r="1.8"></circle><circle cx="12" cy="6" r="1.8"></circle><circle cx="18" cy="6" r="1.8"></circle><circle cx="6" cy="12" r="1.8"></circle><circle cx="12" cy="12" r="1.8"></circle><circle cx="18" cy="12" r="1.8"></circle><circle cx="6" cy="18" r="1.8"></circle><circle cx="12" cy="18" r="1.8"></circle><circle cx="18" cy="18" r="1.8"></circle></svg>掃不到？輸入章號</button>
+<p style="margin: 0; text-align: center; font-size: 13px; color: #4A5562">章號在門牌章下方・示範：點一下框框就當作掃到</p>
+</section>
+</sc-if>
+
+<sc-if value="{{isKeypad}}" hint-placeholder-val="{{ false }}">
+<section class="rise" aria-label="輸入章號" style="position: absolute; z-index: 3; left: 0; right: 0; bottom: 0; padding: 18px 20px 30px; border-radius: 24px 24px 0 0; background: #FFFFFF; color: #16202B; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; align-items: center; justify-content: space-between">
+<h2 style="margin: 0; font-size: 18px; font-weight: 700">輸入章號</h2>
+<button class="btn" type="button" onClick="{{backToScan}}" style="height: 44px; padding: 0 6px; border: none; background: transparent; color: #26427F; font-weight: 700; font-size: 15px; cursor: pointer">改用相機掃</button>
+</div>
+<div role="status" aria-label="{{digitsLabel}}" style="display: grid; grid-template-columns: repeat(4, 56px); justify-content: center; gap: 10px">
+<sc-for list="{{boxes}}" as="b" hint-placeholder-count="4">
+<span class="num" style="height: 64px; box-sizing: border-box; border-radius: 10px; border: 2px solid {{b.border}}; background: #F6F8FA; display: flex; align-items: center; justify-content: center; font-size: 30px">{{b.ch}}</span>
+</sc-for>
+</div>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">
+<sc-for list="{{keys}}" as="k" hint-placeholder-count="12">
+<button class="btn key" type="button" onClick="{{k.press}}" disabled="{{k.disabled}}" aria-label="{{k.aria}}" style="height: 54px; border: none; border-radius: 12px; background: {{k.bg}}; color: {{k.fg}}; box-shadow: 0 0 0 1px #DDE2E8; font-size: {{k.size}}; font-weight: 700; font-variant-numeric: tabular-nums; display: flex; align-items: center; justify-content: center; cursor: pointer">
+<sc-if value="{{k.isDel}}" hint-placeholder-val="{{ false }}"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5h11v14H9l-6-7zM12.5 9.5l5 5M17.5 9.5l-5 5"></path></svg></sc-if>
+<sc-if value="{{k.notDel}}" hint-placeholder-val="{{ true }}">{{k.label}}</sc-if>
+</button>
+</sc-for>
+</div>
+</section>
+</sc-if>
+
+<sc-if value="{{isFound}}" hint-placeholder-val="{{ false }}">
+<div aria-hidden="true" style="position: absolute; inset: 0; z-index: 3; background: rgba(15, 24, 34, 0.58)"></div>
+<section class="rise" role="status" aria-label="集到榕樹廣場的門牌章" style="position: absolute; z-index: 4; left: 0; right: 0; bottom: 0; padding: 24px 22px 30px; border-radius: 26px 26px 0 0; background: #EEF1F4; color: #16202B; display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center">
+<div style="position: relative; width: 100%; height: 170px; box-sizing: border-box; padding: 16px; border-radius: 16px; background: #EDE9E1; box-shadow: inset 0 0 0 1px #DDD7CB; display: flex; align-items: center; justify-content: center">
+<span aria-hidden="true" style="position: absolute; left: 50%; top: 26px; width: 8px; height: 8px; margin-left: -4px; border-radius: 50%; background: #7F8C9A; box-shadow: 0 1px 0 #FFFFFF"></span>
+<div class="hang" style="position: relative; margin-top: 18px"><div style="transform: rotate(-3deg); filter: drop-shadow(0 10px 10px rgba(15, 24, 34, 0.28))"><svg width="168" height="116.7" viewBox="0 0 72 50" role="img" aria-label="榕樹廣場的門牌章" style="display: block; flex: none; overflow: visible; transform: rotate(0deg)"><rect x="0.5" y="0.5" width="71" height="49" rx="3.4" fill="#26427F"></rect><rect x="2.7" y="2.7" width="66.6" height="44.6" rx="1.6" fill="none" stroke="#F1F4F9" stroke-width="1.3"></rect><path d="M55.6 2.7V47.3M2.7 15.4H55.6" stroke="#F1F4F9" stroke-width="1.3" fill="none"></path><text x="29.2" y="12.1" text-anchor="middle" fill="#FFFFFF" style="font-family: 'Noto Sans TC', sans-serif; font-weight: 700; font-size: 8.2px; letter-spacing: 1.1px">憲光二村</text><g fill="#FFFFFF" style="font-family: 'Noto Sans TC', sans-serif; font-weight: 700; font-size: 8.2px" text-anchor="middle"><text x="62.6" y="18.8">龜</text><text x="62.6" y="29.2">山</text><text x="62.6" y="39.6">鄉</text></g><text x="29.2" y="41.6" text-anchor="middle" fill="#FFFFFF" style="font-family: 'Barlow', 'Noto Sans TC', sans-serif; font-weight: 700; font-size: 25px">3</text></svg></div></div>
+</div>
+<p class="num" style="margin: 8px 0 0; font-size: 14px; color: #4A5562">{{stampTime}} 集到</p>
+<h2 style="margin: 0; font-weight: 900; font-size: 29px; line-height: 1.3; letter-spacing: 0.04em">集到了，榕樹廣場</h2>
+<p style="margin: 0 0 12px; font-size: 15px; color: #4A5562">已集 <strong class="num" style="color: #26427F; font-size: 19px">3</strong> / 6・門牌掛上你的門牌牆了</p>
+<a class="btn b-red" href="story.html" style="align-self: stretch; height: 56px; border-radius: 14px; background: #B03A2E; color: #FFFFFF; display: flex; align-items: center; justify-content: center; gap: 10px; text-decoration: none; font-weight: 700; font-size: 17px"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"></path></svg>聽這站的故事・2:48</a>
+<a class="btn b-line" href="ledger.html" style="align-self: stretch; height: 52px; margin-top: 6px; border-radius: 14px; border: 1.5px solid #26427F; color: #26427F; display: flex; align-items: center; justify-content: center; text-decoration: none; font-weight: 700; font-size: 16px">看門牌牆</a>
+</section>
+</sc-if>
+</div>
+</template>
+<script src="../../dc-lite.js"></script>
+<script>
+class Component extends DCLogic {
+  renderVals() {
+    const s = this.state || {};
+    const mode = s.mode || 'scan';
+    const digits = s.digits || '';
+    const torch = !!s.torch;
+    const ready = digits.length === 4;
+    const boxes = [0, 1, 2, 3].map((i) => ({ ch: digits[i] || '', border: i === digits.length ? '#26427F' : '#CDD4DC' }));
+    const keys = ['1', '2', '3', '4', '5', '6', '7', '8', '9', 'del', '0', 'ok'].map((k) => {
+      const isDel = k === 'del';
+      const isOk = k === 'ok';
+      return {
+        label: isOk ? '集章' : k,
+        isDel: isDel,
+        notDel: !isDel,
+        aria: isDel ? '刪除一個數字' : (isOk ? '確認章號並集章' : '數字 ' + k),
+        disabled: isOk ? !ready : (isDel ? digits.length === 0 : ready),
+        bg: isOk ? (ready ? '#B03A2E' : '#E6EAEF') : '#FFFFFF',
+        fg: isOk ? (ready ? '#FFFFFF' : '#5F6B78') : '#16202B',
+        size: isOk ? '17px' : '22px',
+        press: () => {
+          const cur = (this.state && this.state.digits) || '';
+          if (isOk) { if (cur.length === 4) this.found(); return; }
+          if (isDel) { this.setState({ digits: cur.slice(0, -1) }); return; }
+          if (cur.length < 4) this.setState({ digits: cur + k });
+        }
+      };
+    });
+    return {
+      isScan: mode === 'scan',
+      isKeypad: mode === 'keypad',
+      isFound: mode === 'found',
+      boxes: boxes,
+      keys: keys,
+      digitsLabel: '已輸入 ' + digits.length + ' 個數字，共 4 個',
+      torch: torch,
+      torchBg: torch ? '#FFFFFF' : 'rgba(15, 24, 34, 0.5)',
+      torchFg: torch ? '#16202B' : '#FFFFFF',
+      toggleTorch: () => this.setState({ torch: !torch }),
+      simulate: () => this.found(),
+      openKeypad: () => this.setState({ mode: 'keypad', digits: '' }),
+      backToScan: () => this.setState({ mode: 'scan', digits: '' }),
+      stampTime: s.stampTime || '12/22 10:47'
+    };
+  }
+  found() {
+    const d = new Date();
+    const t = (d.getMonth() + 1) + '/' + d.getDate() + ' ' + String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
+    this.setState({ mode: 'found', stampTime: t });
+  }
+}
+DCLite.mount(typeof Component === "function" ? Component : null);
+</script>
+</body>
+</html>
