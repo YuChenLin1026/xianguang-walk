@@ -5,70 +5,75 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#F3F0E8">
-<title>憲光二村散步帳・兩個版本</title>
-<meta name="description" content="學生課堂企劃作品：憲光二村散步帳的兩種風格，各有一個網站和一個手機 App。不是園區官方網站。">
+<title>憲光二村・網站與走讀憲光 App</title>
+<meta name="description" content="學生課堂企劃作品：憲光二村的網站，和到村裡帶著走的走讀憲光 App。不是園區官方網站。">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="憲光二村散步帳">
-<meta property="og:title" content="憲光二村散步帳・兩個版本">
-<meta property="og:description" content="學生課堂企劃作品：憲光二村散步帳的兩種風格，各有一個網站和一個手機 App。不是園區官方網站。">
+<meta property="og:site_name" content="憲光二村・走讀憲光">
+<meta property="og:title" content="憲光二村・網站與走讀憲光 App">
+<meta property="og:description" content="學生課堂企劃作品：憲光二村的網站，和到村裡帶著走的走讀憲光 App。不是園區官方網站。">
 <meta property="og:url" content="https://yuchenlin1026.github.io/xianguang-walk/">
 <meta property="og:image" content="https://yuchenlin1026.github.io/xianguang-walk/img/slogan2018.jpg">
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&amp;family=Noto+Serif+TC:wght@600;900&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&amp;family=Noto+Serif+TC:wght@600;900&amp;display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box}
 html,body{margin:0;background:#F3F0E8;color:#1C1B18}
 body{font-family:'Noto Sans TC','PingFang TC','Microsoft JhengHei',system-ui,sans-serif;font-size:16px;line-height:1.75}
 main{max-width:1080px;margin:0 auto;padding:clamp(40px,7vw,88px) clamp(20px,5vw,48px) 56px}
-.kicker{margin:0 0 14px;font-size:14px;font-weight:500;letter-spacing:.12em;color:#5E594F}
-h1{margin:0;font-family:'Noto Serif TC','Songti TC',serif;font-weight:900;font-size:clamp(34px,6vw,60px);line-height:1.2;letter-spacing:.1em}
-.lead{margin:18px 0 0;max-width:34em;color:#3F3B35}
+h1{margin:0;font-family:'Noto Serif TC','Songti TC',serif;font-weight:900;font-size:clamp(36px,6vw,60px);line-height:1.2;letter-spacing:.12em}
+.lead{margin:18px 0 0;max-width:34em;color:#3F3B35;text-wrap:pretty}
 .grid{margin-top:clamp(36px,5vw,56px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:24px}
 .v{display:flex;flex-direction:column;overflow:hidden;border-radius:4px}
 .v img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
 .v .body{flex:1;display:flex;flex-direction:column;gap:10px;padding:24px clamp(20px,3vw,32px) 28px}
-.v h2{margin:0;font-size:24px;line-height:1.4;letter-spacing:.06em}
-.v p{margin:0}
-.links{margin-top:auto;padding-top:14px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.links a{display:flex;flex-direction:column;justify-content:center;min-height:64px;padding:10px 16px;border-radius:3px;text-decoration:none;font-weight:700;letter-spacing:.06em;transition:transform 160ms cubic-bezier(.23,1,.32,1),background-color 180ms ease}
-.links a span{font-size:12px;font-weight:400;letter-spacing:0;opacity:.8;overflow-wrap:anywhere}
-.links a:active{transform:scale(.97)}
+.v h2{margin:0;font-size:28px;line-height:1.4;letter-spacing:.1em}
+.v p{margin:0;text-wrap:pretty}
+.spacer{flex:1;min-height:8px}
+.go{align-self:flex-start;display:inline-flex;align-items:center;gap:12px;min-height:52px;padding:0 22px;border-radius:3px;text-decoration:none;font-weight:700;letter-spacing:.06em;transition:transform 160ms cubic-bezier(.23,1,.32,1),background-color 180ms ease}
+.go span{font-size:13px;font-weight:400;letter-spacing:0;opacity:.85}
+.go:active{transform:scale(.97)}
+.go:focus-visible{outline:3px solid currentColor;outline-offset:3px}
 .a{background:#FBFAF6;box-shadow:inset 0 0 0 1px #DDD6C8}
 .a h2{font-family:'Noto Serif TC','Songti TC',serif;font-weight:600}
 .a p{color:#4A463F}
-.a .links a{background:#2F5527;color:#FFFFFF}
-.a .links a+a{background:#A63A2B}
+.a .go{background:#2F5527;color:#FFFFFF}
+.a .go:focus-visible{outline-color:#2F5527}
 .b{background:#111B26;color:#EFEBE2}
 .b h2{font-weight:900}
 .b p{color:#C9D3DE}
-.b .links a{background:#EFEBE2;color:#16202B}
-.b .links a+a{background:#26427F;color:#FFFFFF}
-@media (hover:hover){.a .links a:hover{background:#244320}.a .links a+a:hover{background:#8E3125}.b .links a:hover{background:#FFFFFF}.b .links a+a:hover{background:#1F3768}}
-.note{margin:40px 0 0;font-size:14px;color:#5E594F;max-width:46em}
+.b .go{background:#26427F;color:#FFFFFF;box-shadow:inset 0 0 0 1px #5C79B5}
+.b .go:focus-visible{outline-color:#EFEBE2}
+.b img{object-position:50% 30%}
+@media (hover:hover){.a .go:hover{background:#244320}.b .go:hover{background:#1F3768}}
+@media (prefers-reduced-motion:reduce){.go{transition:background-color 180ms ease}.go:active{transform:none}}
+.story{margin:clamp(40px,5vw,56px) 0 0;max-width:40em;color:#3F3B35;text-wrap:pretty}
+.note{margin:20px 0 0;font-size:14px;color:#5E594F;max-width:46em}
 </style>
 </head>
 <body>
 <main>
-<p class="kicker">課堂企劃・桃園龜山 憲光二村</p>
-<h1>憲光二村散步帳</h1>
-<p class="lead">同一個企劃做了兩種風格，每種都有一個網站和一個手機 App。網站給出發前看路線、展覽和參觀資訊；App 帶在身上，邊走邊掃 QR Code 集章、聽故事。</p>
+<h1>憲光二村</h1>
+<p class="lead">一個網站，一個 App。出發前在網站看路線、展覽和參觀資訊；到了村裡打開「走讀憲光」，每一站掃門牌章上的 QR Code，把門牌收進手機，再聽一段老故事。</p>
 <div class="grid">
 <section class="v a" aria-labelledby="ta">
 <img src="img/slogan2018.jpg" alt="憲光二村的眷舍外牆，白底紅字的直書標語">
 <div class="body">
-<h2 id="ta">A　紅磚牆上的綠窗</h2>
-<p>米白紙色配綠窗框和紅門，像翻一本村子的相簿，讀起來比較安靜。</p>
-<div class="links"><a href="a/">網站<span>/a/</span></a><a href="a/app/">App<span>/a/app/</span></a></div>
+<h2 id="ta">憲光二村</h2>
+<p>網站。六站散步路線、眷舍、正在展出的特展、參觀資訊和村子故事，還能做一塊自己的門牌。</p>
+<div class="spacer"></div>
+<a class="go" href="a/">打開網站<span>/a/</span></a>
 </div>
 </section>
 <section class="v b" aria-labelledby="tb">
-<img src="img/slogan2008.jpg" alt="2008 年的憲光二村：灰瓦平房和一扇紅門">
+<img src="img/plates.jpg" alt="展覽牆上掛滿憲光二村的老門牌，大多是藍底白字，幾塊是紅底">
 <div class="body">
-<h2 id="tb">B　斑駁的藍門牌</h2>
-<p>深藍底配門牌藍和白字，像村裡掛的門牌，字大、對比強，戶外也看得清楚。</p>
-<div class="links"><a href="b/">網站<span>/b/</span></a><a href="b/app/">App<span>/b/app/</span></a></div>
+<h2 id="tb">走讀憲光</h2>
+<p>App。手機打開就能用，不用下載。到站掃門牌章、把門牌掛上門牌牆、聽三分鐘內的老故事，六塊集滿到服務台換紀念品。</p>
+<div class="spacer"></div>
+<a class="go" href="b/app/">打開 App<span>/b/app/</span></a>
 </div>
 </section>
 </div>
+<p class="story">網站和 App 一開始各做了兩種風格：「紅磚牆上的綠窗」和「斑駁的藍門牌」。最後網站用綠窗、App 用藍門牌。之前傳出去的 /a/app/ 和 /b/ 連結，會直接帶到這兩個最終版本。</p>
 <p class="note">這是學生課堂企劃作品，不是憲光二村眷村文化園區的官方網站或 App。預約導覽和集章兌換都只是示意，不會送出任何資料；參觀資訊以園區公告為準。App 是手機網頁，用手機打開最準確，在電腦上會置中顯示成手機寬度。</p>
 </main>
 </body>

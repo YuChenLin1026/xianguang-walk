@@ -1,10 +1,10 @@
 /*
  * dc-lite.js
- * 憲光二村散步帳公開版的小型樣板渲染器，為這個專案自己寫的。
+ * 憲光二村網站與走讀憲光 App 公開版的小型樣板渲染器，為這個專案自己寫的。
  * 頁面把版面放在 <template id="dc-tpl">，互動邏輯寫成
  *   class Component extends DCLogic { renderVals() { return {...} } }
  * 支援：{{名稱}} 與 {{a.b}} 取值、<sc-for list="{{清單}}" as="d">、
- * <sc-if value="{{條件}}">、onClick="{{函式}}"，以及 this.state / this.setState()。
+ * <sc-if value="{{條件}}">、onClick="{{函式}}"、onChange="{{函式}}"（打字時就會觸發），以及 this.state / this.setState()。
  * 每次狀態改變會重新產生畫面，再逐一比對既有節點更新，所以捲動位置和輸入框內容會留著。
  */
 (function () {
@@ -97,6 +97,11 @@
             ctx.handlers[id] = fn;
             ctx.types[type] = true;
             el.setAttribute('data-dc-' + type, id);
+            // 跟畫布一樣：onChange 在打字的當下就觸發
+            if (type === 'change') {
+              ctx.types.input = true;
+              el.setAttribute('data-dc-input', id);
+            }
           }
         } else if (one) {
           var v = lookup(one[1], scope);
